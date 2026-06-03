@@ -19,6 +19,7 @@ Before you begin, make sure you have:
     - OpenAI&reg; Codex  
     - Gemini&trade; CLI  
     - Sourcegraph Amp
+    - Kiro
 
 - **Git&trade;** (to clone the toolkit)
 
@@ -64,6 +65,7 @@ Then launch your agent:
 | Gemini CLI | `gemini` |
 | GitHub Copilot | Open folder in VS Code, then start Copilot chat |
 | Sourcegraph Amp | `amp` |
+| Kiro | Open folder in Kiro |
 
 ### Step 2: Run Setup
 
@@ -90,6 +92,7 @@ Setup writes two things: an MCP server configuration (so your agent can talk to 
 | OpenAI Codex | `~/.codex/config.toml` | `~/.agents/skills/` symlinks | `git pull` in toolkit repo, re-run setup |
 | Gemini CLI | `~/.gemini/settings.json` | `~/.agents/skills/` symlinks | `git pull` in toolkit repo, re-run setup |
 | Sourcegraph Amp | `~/.config/amp/settings.json` | `amp.skills.path` direct ref | `git pull` in toolkit repo, re-run setup |
+| Kiro | `~/.kiro/settings/mcp.json` | `~/.kiro/skills/` symlinks | `git pull` in toolkit repo, re-run setup |
 
 **How skill symlinks work:** Most platforms discover skills from `~/.agents/skills/`. Setup creates symbolic links from that directory to the individual skill directories in your toolkit clone. When you run `git pull`, the linked skills update automatically. If new skills are added to the toolkit, re-run setup to create the additional symlinks.
 
@@ -109,6 +112,8 @@ Setup writes two things: an MCP server configuration (so your agent can talk to 
 **Gemini CLI** — Setup writes global config to `~/.gemini/settings.json` and creates skill symlinks in `~/.agents/skills/`. Start a new Gemini session after setup. Alternatively, you can install the toolkit as a Gemini extension (see [Installing as a Gemini Extension](#installing-as-a-gemini-extension) below).
 
 **Sourcegraph Amp** — Setup writes to `~/.config/amp/settings.json` using the `amp.` prefix for all keys. Skills load directly from the toolkit via `amp.skills.path` (no symlinks needed). If you have `amp.mcpPermissions` rules that block MCP servers, setup will detect this and ask before making changes.
+
+**Kiro** — Setup writes global MCP config to `~/.kiro/settings/mcp.json` and creates skill symlinks in `~/.kiro/skills/`. Kiro auto-reconnects MCP servers on config changes, or you can use the command palette to reconnect. For per-project configuration, create `.kiro/settings/mcp.json` in the project root.
 
 ### Installing as a Gemini Extension
 
@@ -201,6 +206,19 @@ done
 ```
 
 Replace `/path/to/matlab-agentic-toolkit` with the actual path to your toolkit clone, and list whichever groups you need.
+
+**Kiro** — Kiro discovers skills from `~/.kiro/skills/`. Create symlinks for each group you want:
+
+```bash
+mkdir -p ~/.kiro/skills
+for group in matlab-core signal-processing; do
+  for skill in /path/to/matlab-agentic-toolkit/skills-catalog/$group/*/; do
+    ln -s "$skill" ~/.kiro/skills/$(basename "$skill")
+  done
+done
+```
+
+Replace `/path/to/matlab-agentic-toolkit` with the actual path to your toolkit clone, and list whichever groups you need. For per-project skills, create `.kiro/skills/` in the project root instead.
 
 **Sourcegraph Amp** — Amp reads skills directly from paths listed in `~/.config/amp/settings.json`. Add a `skills-catalog/<group>` path entry for each group you want:
 
@@ -319,7 +337,7 @@ What happens after `git pull`:
 
 | Platform | Effect |
 |----------|--------|
-| Copilot, Codex, Gemini CLI | Existing skills update immediately (symlinks point into the repo). If new skills were added, re-run setup to create the new symlinks. |
+| Copilot, Codex, Gemini CLI, Kiro | Existing skills update immediately (symlinks point into the repo). If new skills were added, re-run setup to create the new symlinks. |
 | Sourcegraph Amp | Skills update immediately (`amp.skills.path` reads the repo directly), including new skills. |
 | Claude Code | Skills may be cached by the plugin system — re-run setup or reinstall the plugin to refresh. |
 
@@ -349,6 +367,7 @@ The [`templates/`](templates/) directory contains starter configurations for eac
 | GitHub Copilot | `templates/vscode-mcp.json` | `.vscode/mcp.json` |
 | Sourcegraph Amp | `templates/amp-settings.json` | `.amp/settings.json` |
 | OpenAI Codex | `templates/codex-mcp.json` | `.codex/config.json` in project root |
+| Kiro | `templates/kiro-mcp.json` | `.kiro/settings/mcp.json` |
 
 > **Claude Code** uses `claude plugin install` with scope selection (per-project, per-user, or global) rather than a project config file. See [Adding Skills Only](#adding-skills-only).
 

@@ -18,6 +18,7 @@ Reference MCP server configurations for manual setup. Each file is a starting po
 | `gemini-extension.json` | Gemini CLI | Project root, then `gemini extensions link .` (local dev) or `gemini extensions install` (from GitHub) |
 | `vscode-mcp.json` | GitHub Copilot / VS Code | `.vscode/mcp.json` in each project |
 | `amp-settings.json` | Sourcegraph Amp | `~/.config/amp/settings.json` (global) or `.amp/settings.json` (project) |
+| `kiro-mcp.json` | Kiro | `~/.kiro/settings/mcp.json` (global) or `.kiro/settings/mcp.json` (project) |
 
 For full instructions, see [Configuration and Troubleshooting](../Configuration_and_Troubleshooting.md).
 

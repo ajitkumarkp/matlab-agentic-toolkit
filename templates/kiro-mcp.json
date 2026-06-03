@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "matlab": {
+      "command": "/path/to/matlab-mcp-core-server",
+      "args": [
+        "--matlab-root",
+        "/path/to/MATLAB/R2025b",
+        "--matlab-display-mode",
+        "desktop"
+      ],
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}

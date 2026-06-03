@@ -1,6 +1,6 @@
 ---
 name: matlab-agentic-toolkit-setup
-description: Install and configure the MATLAB Agentic Toolkit — detect MATLAB, install the MCP server, register with your AI coding agent, and verify the environment. Supports Claude Code, Codex, GitHub Copilot, Amp, and Gemini CLI.
+description: Install and configure the MATLAB Agentic Toolkit — detect MATLAB, install the MCP server, register with your AI coding agent, and verify the environment. Supports Claude Code, Codex, GitHub Copilot, Amp, Gemini CLI, and Kiro.
 license: MathWorks BSD-3-Clause
 metadata:
   author: MathWorks
@@ -13,7 +13,7 @@ Automated onboarding for the MATLAB Agentic Toolkit. Detects MATLAB, downloads a
 
 > **Tested platform:** Claude Code. 
 > **Automated platforms:** GitHub Copilot, Gemini CLI (with manual fallback provided).
-> **Experimental platforms:** Codex, Amp are provided as-is; setup will guide you through each step and provide manual fallback instructions if anything fails.
+> **Experimental platforms:** Codex, Amp, Kiro are provided as-is; setup will guide you through each step and provide manual fallback instructions if anything fails.
 
 This skill does NOT require the MATLAB MCP server — it uses shell commands for everything until the final verification step.
 
@@ -153,7 +153,7 @@ For other platforms, check if their global config files already have a `matlab` 
 
 ### 1f. Detect agent platform
 
-Check environment and CLI tools: `claude --version` (Claude Code), `codex --version` (Codex), `amp --version` (Amp), `gemini --version` (Gemini CLI), `$VSCODE_*` (Copilot). If ambiguous, ask the user.
+Check environment and CLI tools: `claude --version` (Claude Code), `codex --version` (Codex), `amp --version` (Amp), `gemini --version` (Gemini CLI), `$VSCODE_*` (Copilot), `$KIRO_*` or existence of `~/.kiro/settings/` (Kiro). If ambiguous, ask the user.
 
 ### 1g. Check for legacy artifacts
 
@@ -309,6 +309,7 @@ Echo back the list of skill links created or updated.
 | OpenAI Codex | `reference/codex-setup-guidance.md` |
 | Sourcegraph Amp | `reference/amp-setup-guidance.md` |
 | Gemini CLI | `reference/gemini-cli-setup-guidance.md` |
+| Kiro | `reference/kiro-setup-guidance.md` |
 
 Each reference file contains the exact config format, **global config path**, merge instructions, and manual fallback steps. The MCP server should be configured **globally** (not per-project) so it is available in every session regardless of which workspace the user opens.
 
