@@ -36,7 +36,7 @@ git clone https://github.com/matlab/matlab-agentic-toolkit.git
 cd matlab-agentic-toolkit
 ```
 
-Deploy your agent (`claude`, `codex`, `gemini`, Kiro, etc.) and ask the agent to set up the MATLAB Agentic Toolkit.
+Deploy your agent (`claude`, `codex`, `gemini`, `kiro`, etc.) and ask the agent to set up the MATLAB Agentic Toolkit.
 
 ```
 Set up the MATLAB Agentic Toolkit
